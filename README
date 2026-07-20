@@ -1,0 +1,68 @@
+🛒 RetailPulse-Zidio: AI-Powered Retail Analytics Platform
+🌐 Live Dashboard: https://retailpulse-zidio-amtjlvboj3qvwadq8m2rf4.streamlit.app/
+
+📖 Project Overview
+RetailPulse-Zidio is an end-to-end data science and machine learning project that transforms raw retail transactional data into actionable business intelligence. By leveraging advanced machine learning algorithms, this platform predicts customer behavior, forecasts future sales, and optimizes inventory management. The entire workflow is deployed through an interactive web dashboard built with Streamlit.
+
+🛠️ Tech Stack
+Language: Python
+Data Manipulation: Pandas, NumPy
+Machine Learning: Scikit-Learn (K-Means), Prophet (Forecasting), XGBoost (Classification)
+Data Visualization: Plotly, Streamlit
+Version Control & Deployment: Git, GitHub, Streamlit Community Cloud
+📋 Project Workflow (Steps & Tasks Completed)
+This project was completed in 6 systematic phases:
+
+Step 1: Data Acquisition & Preprocessing
+Task: Loaded the Online Retail II dataset (combining two Excel sheets containing over 1 million rows).
+Task: Performed rigorous data cleaning by removing cancelled orders (invoices starting with 'C'), dropping missing Customer IDs, and filtering out negative quantities/prices.
+Task: Engineered new features like TotalPrice (Quantity * Price) and standardized datetime formats.
+Step 2: Customer Segmentation (K-Means Clustering)
+Task: Calculated RFM (Recency, Frequency, Monetary) scores for each customer.
+Task: Scaled the data using StandardScaler and trained a K-Means clustering model (n_clusters=4).
+Task: Implemented dynamic centroid mapping to automatically label customer segments as Champions, Loyal, At-Risk, and Hibernating based on their purchasing behavior.
+Step 3: Demand Forecasting (Facebook Prophet)
+Task: Aggregated transaction data into daily total sales.
+Task: Trained a Facebook Prophet time-series model with daily and yearly seasonality enabled to predict future sales trends.
+Step 4: Churn Prediction (XGBoost Classifier)
+Task: Defined the target variable: Churn = 1 if a customer hasn't purchased in over 90 days.
+Task: Engineered behavioral features (Total Quantity, Unique Products bought, Average Order Value).
+Task: Critical Fix: Excluded 'Recency' from the training features to prevent target data leakage. Trained an XGBoost classifier to predict at-risk customers.
+Step 5: Inventory Optimization (ABC Analysis)
+Task: Applied the Pareto principle to categorize products based on revenue contribution.
+Task: Classified products into Class A (Top 70% revenue), Class B (Next 20%), and Class C (Bottom 10%) to help prioritize warehouse management.
+Step 6: Dashboard Development & Deployment
+Task: Built an interactive, multi-page web application using Streamlit.
+Task: Implemented high-level KPI metrics (Total Revenue, Orders, Customers) and interactive Plotly charts.
+Task: Bulletproofed file paths so the app runs seamlessly both locally and on a live server.
+Task: Configured requirements.txt and successfully deployed the application to Streamlit Community Cloud.
+
+💻 How to Run Locally
+If you want to run this project on your own machine:
+
+Clone the repository:
+git clone https://github.com/BagepalliArunKumar/RetailPulse-Zidio.gitcd RetailPulse-Zidio
+Install dependencies:
+bash
+
+pip install -r requirements.txt
+(Note: To train the models locally, you will also need scikit-learn, prophet, and xgboost installed).
+Run the Model Training Script:
+Place the raw dataset in data/raw/ and run:
+bash
+
+python setup_and_train.py
+Launch the Dashboard:
+bash
+
+streamlit run app/app.py
+text
+
+
+***
+
+Once you paste that into GitHub, your repository will look incredibly professional and clearly explain all the hard work you put into it!
+
+
+
+
